@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0414">
+  <title>Geode Warden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Geode Warden play area"></canvas>
+
+  <div id="controls" class="hidden">
+    <button id="btnPause" class="hud-btn" aria-label="Pause">II</button>
+    <button id="btnMute" class="hud-btn" aria-label="Mute">&#9835;</button>
+  </div>
+  <button id="btnChime" class="chime-btn hidden" aria-label="Shatter chime">Chime</button>
+
+  <section id="title" class="overlay">
+    <div class="panel">
+      <h1>Geode Warden</h1>
+      <p class="tag">Guard the rim of the living geodes. Ring the crystal creatures back into the core.</p>
+      <button id="btnStart" class="big">Play</button>
+      <div class="cols">
+        <div>
+          <h2>How to play</h2>
+          <ul class="how">
+            <li><b>Move:</b> Left/Right arrows or A/D, or move the mouse around the geode</li>
+            <li><b>Pulse:</b> hold Space or Z, or hold the mouse button</li>
+            <li><b>Shatter chime:</b> X or Shift, or right-click (one per geode)</li>
+            <li><b>Touch:</b> drag around the geode to move and pulse; tap Chime</li>
+            <li><b>P</b> pause, <b>M</b> mute</li>
+          </ul>
+          <h2>Creatures</h2>
+          <ul class="how creatures">
+            <li><span class="dot mote"></span><b>Mote</b> climbs straight up</li>
+            <li><span class="dot skitter"></span><b>Skitter</b> hops between lanes</li>
+            <li><span class="dot geodite"></span><b>Geodite</b> cracks into two skitters</li>
+            <li><span class="dot spark"></span><b>Spark</b> hovers and flicks embers at you</li>
+            <li><span class="dot rootworm"></span><b>Rootworm</b> grows a vein that soaks up pulses</li>
+            <li><span class="dot prism"></span><b>Prism</b> shrugs off pulses while it shimmers</li>
+          </ul>
+          <p class="note">Anything that reaches the rim crawls toward you. Pulse it before it grabs you.</p>
+        </div>
+        <div>
+          <h2>Top wardens</h2>
+          <ol id="scoreList" class="scores"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paused" class="overlay hidden">
+    <div class="panel small">
+      <h2>Paused</h2>
+      <button id="btnResume" class="big">Resume</button>
+      <button id="btnQuit" class="link">Quit to title</button>
+    </div>
+  </section>
+
+  <section id="gameover" class="overlay hidden">
+    <div class="panel small">
+      <h2>The geode falls quiet</h2>
+      <p id="finalScore" class="final"></p>
+      <form id="nameForm" class="hidden">
+        <label for="nameInput">New top score! Your name:</label>
+        <input id="nameInput" maxlength="10" autocomplete="off" spellcheck="false">
+        <button type="submit" class="big">Save</button>
+      </form>
+      <button id="btnAgain" class="big hidden">Play again</button>
+      <button id="btnTitle" class="link hidden">Title screen</button>
+    </div>
+  </section>
+
+  <script src="src/rng.js"></script>
+  <script src="src/geometry.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/scores.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
